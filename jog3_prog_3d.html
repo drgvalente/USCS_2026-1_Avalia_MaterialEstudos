@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material de Estudos — Programação 3D & POO</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #141720;
+    --surface2: #1c2030;
+    --border: #252b3e;
+    --accent: #7b9cff;
+    --accent2: #ff7eb3;
+    --accent3: #4fffb0;
+    --accent4: #ffd166;
+    --text: #d6daea;
+    --text-muted: #7a85a8;
+    --text-dim: #44506a;
+    --heading: #eef0fa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem 2.2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(123,156,255,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .header-tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(123,156,255,0.08);
+    border: 1px solid rgba(123,156,255,0.25);
+    border-radius: 2px;
+    padding: 0.3rem 0.9rem;
+    margin-bottom: 1.2rem;
+  }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.9rem);
+    color: var(--heading);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  header h1 span { color: var(--accent); }
+  header p {
+    margin-top: 0.8rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.28rem 0.65rem;
+    border-radius: 2px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--accent); border-color: rgba(123,156,255,0.3); background: rgba(123,156,255,0.05); }
+
+  /* MAIN */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+
+  section {
+    margin-bottom: 5rem;
+    scroll-margin-top: 60px;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.63rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.7rem;
+    color: var(--heading);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1.08rem;
+    color: var(--heading);
+    margin: 2rem 0 0.75rem;
+    letter-spacing: -0.01em;
+  }
+  h3::before { content: '▸ '; color: var(--accent); font-size: 0.85em; }
+
+  p { margin-bottom: 1rem; }
+  strong { color: var(--heading); font-weight: 600; }
+  em { color: var(--accent4); font-style: italic; }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent3);
+    border-radius: 4px;
+    padding: 1.15rem 1.4rem;
+    margin: 1.5rem 0;
+    font-size: 0.93rem;
+  }
+  .callout.warn  { border-left-color: var(--accent2); }
+  .callout.info  { border-left-color: var(--accent); }
+  .callout.gold  { border-left-color: var(--accent4); }
+
+  .callout-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.55rem;
+    color: var(--accent3);
+  }
+  .callout.warn .callout-title { color: var(--accent2); }
+  .callout.info .callout-title { color: var(--accent); }
+  .callout.gold .callout-title { color: var(--accent4); }
+
+  /* CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem 1.3rem;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(123,156,255,0.35); }
+  .card-icon { font-size: 1.3rem; margin-bottom: 0.55rem; display: block; }
+  .card h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--heading);
+    margin-bottom: 0.45rem;
+  }
+  .card p { font-size: 0.86rem; color: var(--text-muted); margin: 0; line-height: 1.6; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  td { padding: 0.65rem 1rem; border: 1px solid var(--border); vertical-align: top; line-height: 1.65; }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  /* CODE */
+  pre {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.2rem 1.4rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    position: relative;
+  }
+  pre .lang-label {
+    position: absolute;
+    top: 0.5rem; right: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.81rem;
+    line-height: 1.75;
+    color: #c5cde8;
+  }
+  .kw  { color: var(--accent2); }
+  .tp  { color: var(--accent4); }
+  .cm  { color: var(--text-dim); font-style: italic; }
+  .str { color: var(--accent3); }
+  .num { color: #ff9e5e; }
+  .fn  { color: var(--accent); }
+  .cl  { color: #f0c38e; }
+
+  /* PILARES POO */
+  .poo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .poo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.4rem;
+  }
+  .poo-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .poo-card h4 { font-family: 'Syne', sans-serif; font-size: 1rem; color: var(--heading); margin-bottom: 0.5rem; }
+  .poo-card p  { font-size: 0.86rem; color: var(--text-muted); margin: 0; line-height: 1.65; }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.13rem 0.48rem;
+    border-radius: 2px;
+    margin: 0 0.15rem 0.2rem 0;
+  }
+  .badge-blue   { background: rgba(123,156,255,0.1); color: var(--accent);  border: 1px solid rgba(123,156,255,0.25); }
+  .badge-red    { background: rgba(255,126,179,0.1); color: var(--accent2); border: 1px solid rgba(255,126,179,0.25); }
+  .badge-green  { background: rgba(79,255,176,0.1);  color: var(--accent3); border: 1px solid rgba(79,255,176,0.25); }
+  .badge-gold   { background: rgba(255,209,102,0.1); color: var(--accent4); border: 1px solid rgba(255,209,102,0.25); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 2.5rem 0;
+  }
+
+  /* VISIBILITY DIAGRAM */
+  .vis-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+  .vis-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1.1rem 1rem;
+    text-align: center;
+  }
+  .vis-block .vis-sym {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .vis-block h4 { font-family: 'Syne', sans-serif; font-size: 0.88rem; color: var(--heading); margin-bottom: 0.4rem; }
+  .vis-block p  { font-size: 0.8rem; color: var(--text-muted); margin: 0; line-height: 1.55; }
+
+  /* HIERARCHY DIAGRAM */
+  .hier {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1.4rem 1.8rem;
+    margin: 1.5rem 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 2;
+    color: var(--text-muted);
+  }
+  .hier .sc { color: var(--accent4); }
+  .hier .sub { color: var(--accent3); }
+  .hier .arrow { color: var(--accent2); }
+
+  /* BACK TOP */
+  .back-top {
+    display: block;
+    text-align: center;
+    margin-top: 2.5rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+  }
+  .back-top:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .poo-grid  { grid-template-columns: 1fr; }
+    .vis-row   { grid-template-columns: 1fr; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Programação 3D · POO · Game Design</div>
+  <h1>Material de Estudos<br><span>Prog 3D</span></h1>
+  <p>// orientação a objetos · herança · polimorfismo · encapsulamento · mecânicas</p>
+</header>
+
+<nav>
+  <a href="#fundamentos">Fundamentos POO</a>
+  <a href="#encapsulamento">Encapsulamento</a>
+  <a href="#heranca">Herança</a>
+  <a href="#polimorfismo">Polimorfismo</a>
+  <a href="#interfaces">Interfaces</a>
+  <a href="#modificadores">Modificadores C#</a>
+  <a href="#metodos">Métodos &amp; Construtores</a>
+  <a href="#prototipagem">Prototipagem</a>
+  <a href="#motivacao">Motivação</a>
+  <a href="#mecanicas">Mecânicas</a>
+</nav>
+
+<main>
+
+<!-- ═══════════════ FUNDAMENTOS POO ═══════════════ -->
+<section id="fundamentos">
+  <div class="section-label">Orientação a Objetos · 01</div>
+  <h2>🧱 Fundamentos da POO</h2>
+
+  <p>A <strong>Programação Orientada a Objetos (POO)</strong> é um paradigma que organiza o software em torno de <em>objetos</em> — entidades que combinam dados e comportamentos em uma única unidade. Em vez de pensar em um programa como uma sequência de instruções, pensamos nele como um conjunto de objetos que interagem entre si.</p>
+
+  <p>A POO é sustentada por quatro pilares fundamentais:</p>
+
+  <div class="poo-grid">
+    <div class="poo-card">
+      <div class="poo-num" style="color:var(--accent);">01</div>
+      <h4>Abstração</h4>
+      <p>Modelar apenas os aspectos relevantes de uma entidade do mundo real, ignorando detalhes desnecessários para o contexto do sistema.</p>
+    </div>
+    <div class="poo-card">
+      <div class="poo-num" style="color:var(--accent2);">02</div>
+      <h4>Encapsulamento</h4>
+      <p>Esconder os detalhes internos de implementação e expor apenas uma interface controlada. O estado do objeto é protegido de acesso externo direto.</p>
+    </div>
+    <div class="poo-card">
+      <div class="poo-num" style="color:var(--accent3);">03</div>
+      <h4>Herança</h4>
+      <p>Mecanismo pelo qual uma classe pode herdar atributos e métodos de outra, promovendo reaproveitamento de código e criando hierarquias de tipos.</p>
+    </div>
+    <div class="poo-card">
+      <div class="poo-num" style="color:var(--accent4);">04</div>
+      <h4>Polimorfismo</h4>
+      <p>Capacidade de objetos de classes diferentes responderem ao mesmo método de formas distintas. "Muitas formas" para uma mesma mensagem.</p>
+    </div>
+  </div>
+
+  <h3>Classe vs. Objeto</h3>
+  <p>A <strong>classe</strong> é o <em>molde</em> — uma definição abstrata que descreve atributos (dados) e métodos (comportamentos). O <strong>objeto</strong> é uma <em>instância concreta</em> dessa classe, com valores específicos em seus atributos.</p>
+
+  <pre><code><span class="lang-label">C#</span><span class="cm">// CLASSE: define a estrutura</span>
+<span class="kw">public class</span> <span class="cl">Inimigo</span>
+{
+    <span class="cm">// Atributos — representam o ESTADO do objeto</span>
+    <span class="kw">public</span> <span class="tp">string</span> nome;
+    <span class="kw">public</span> <span class="tp">int</span> vida;
+    <span class="kw">public</span> <span class="tp">float</span> velocidade;
+
+    <span class="cm">// Método — representa o COMPORTAMENTO</span>
+    <span class="kw">public void</span> <span class="fn">Atacar</span>()
+    {
+        <span class="cl">Debug</span>.<span class="fn">Log</span>(<span class="str">$"{nome} atacou!"</span>);
+    }
+}
+
+<span class="cm">// OBJETO: instância concreta da classe</span>
+<span class="cl">Inimigo</span> goblin = <span class="kw">new</span> <span class="cl">Inimigo</span>();
+goblin.nome      = <span class="str">"Goblin"</span>;
+goblin.vida      = <span class="num">50</span>;
+goblin.velocidade = <span class="num">3.5f</span>;</code></pre>
+
+  <h3>Diagrama de Objetos</h3>
+  <p>Um <strong>diagrama de objetos</strong> é um tipo especial de diagrama UML que representa instâncias concretas de classes (objetos) e os vínculos entre elas em um momento específico da execução. É uma "fotografia" do sistema em tempo de execução, complementar ao diagrama de classes.</p>
+
+  <div class="callout info">
+    <div class="callout-title">💡 Classe vs. Diagrama de Classes vs. Diagrama de Objetos</div>
+    O <strong>diagrama de classes</strong> mostra a estrutura estática do sistema (o molde). O <strong>diagrama de objetos</strong> mostra instâncias específicas em um momento da execução (a foto). Ambos compartilham notação UML comum.
+  </div>
+</section>
+
+<!-- ═══════════════ ENCAPSULAMENTO ═══════════════ -->
+<section id="encapsulamento">
+  <div class="section-label">Orientação a Objetos · 02</div>
+  <h2>🔒 Encapsulamento e Visibilidade</h2>
+
+  <p>O <strong>encapsulamento</strong> é o princípio de tratar a classe como uma <em>caixa preta</em>: o código externo interage com o objeto apenas por sua interface pública (métodos), sem conhecer ou acessar diretamente sua estrutura interna. Isso protege a integridade dos dados e reduz o acoplamento entre partes do sistema.</p>
+
+  <div class="callout info">
+    <div class="callout-title">✦ Analogia</div>
+    Pense em um carro: você interage com o volante, acelerador e freio (interface pública), sem precisar conhecer o funcionamento interno do motor (atributos privados). O motor está encapsulado.
+  </div>
+
+  <h3>Modificadores de Visibilidade</h3>
+  <p>Os modificadores controlam quem pode acessar cada membro (atributo ou método) de uma classe:</p>
+
+  <div class="vis-row">
+    <div class="vis-block">
+      <div class="vis-sym" style="color:var(--accent2);">—</div>
+      <h4>private</h4>
+      <p>Acessível <strong>apenas dentro da própria classe</strong>. Nenhuma classe externa, nem mesmo subclasses, pode acessar diretamente.</p>
+    </div>
+    <div class="vis-block">
+      <div class="vis-sym" style="color:var(--accent4);">#</div>
+      <h4>protected</h4>
+      <p>Acessível na <strong>própria classe e em suas subclasses (classes derivadas)</strong>. Invisível para classes sem relação hierárquica.</p>
+    </div>
+    <div class="vis-block">
+      <div class="vis-sym" style="color:var(--accent3);">+</div>
+      <h4>public</h4>
+      <p>Acessível <strong>por qualquer classe</strong>, sem restrições. Forma a interface pública do objeto.</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Modificador</th>
+        <th>Mesma Classe</th>
+        <th>Subclasse</th>
+        <th>Outras Classes</th>
+      </tr>
+      <tr>
+        <td><code>private</code></td>
+        <td>✅ Sim</td>
+        <td>❌ Não</td>
+        <td>❌ Não</td>
+      </tr>
+      <tr>
+        <td><code>protected</code></td>
+        <td>✅ Sim</td>
+        <td>✅ Sim</td>
+        <td>❌ Não</td>
+      </tr>
+      <tr>
+        <td><code>public</code></td>
+        <td>✅ Sim</td>
+        <td>✅ Sim</td>
+        <td>✅ Sim</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ Atenção</div>
+    Um atributo <code>private</code> só pode ser acessado pelos métodos da <strong>própria classe</strong> — nem subclasses têm acesso direto. Para expor dados privados de forma controlada, usamos <strong>getters e setters</strong>.
+  </div>
+
+  <pre><code><span class="lang-label">C#</span><span class="kw">public class</span> <span class="cl">Personagem</span>
+{
+    <span class="kw">private</span> <span class="tp">int</span> vida = <span class="num">100</span>;       <span class="cm">// inacessível diretamente de fora</span>
+
+    <span class="cm">// Getter — acesso controlado de leitura</span>
+    <span class="kw">public</span> <span class="tp">int</span> <span class="fn">GetVida</span>() => vida;
+
+    <span class="cm">// Setter — acesso controlado de escrita</span>
+    <span class="kw">public void</span> <span class="fn">SetVida</span>(<span class="tp">int</span> valor)
+    {
+        <span class="kw">if</span> (valor >= <span class="num">0</span>) vida = valor;  <span class="cm">// valida antes de alterar</span>
+    }
+}
+
+<span class="cm">// Uso correto — via métodos públicos</span>
+<span class="cl">Personagem</span> heroi = <span class="kw">new</span> <span class="cl">Personagem</span>();
+heroi.<span class="fn">SetVida</span>(<span class="num">80</span>);
+<span class="cl">Debug</span>.<span class="fn">Log</span>(heroi.<span class="fn">GetVida</span>());  <span class="cm">// 80</span>
+
+<span class="cm">// heroi.vida = 80; → ERRO: vida é private</span></code></pre>
+
+  <h3>Properties em C# (alternativa moderna a getters/setters)</h3>
+  <pre><code><span class="lang-label">C#</span><span class="kw">public class</span> <span class="cl">Personagem</span>
+{
+    <span class="kw">private</span> <span class="tp">int</span> _vida = <span class="num">100</span>;
+
+    <span class="kw">public</span> <span class="tp">int</span> Vida
+    {
+        <span class="kw">get</span> => _vida;
+        <span class="kw">set</span> { <span class="kw">if</span> (value >= <span class="num">0</span>) _vida = value; }
+    }
+}
+
+<span class="cl">Personagem</span> heroi = <span class="kw">new</span> <span class="cl">Personagem</span>();
+heroi.Vida = <span class="num">80</span>;   <span class="cm">// chama o set</span>
+<span class="tp">int</span> v = heroi.Vida; <span class="cm">// chama o get</span></code></pre>
+</section>
+
+<!-- ═══════════════ HERANÇA ═══════════════ -->
+<section id="heranca">
+  <div class="section-label">Orientação a Objetos · 03</div>
+  <h2>🌳 Herança — Subclasse e Superclasse</h2>
+
+  <p>A <strong>herança</strong> é o mecanismo pelo qual uma classe (subclasse / classe derivada / classe filha) herda atributos e métodos de outra classe (superclasse / classe base / classe pai). É o pilar que modela a relação <em>"é um"</em> entre tipos.</p>
+
+  <div class="callout gold">
+    <div class="callout-title">★ Regra de Ouro da Herança</div>
+    Um objeto da subclasse <strong>é um</strong> objeto da superclasse. Logo, ele pode ser tratado como tal. Exemplo: um <code>Cachorro</code> é um <code>Animal</code> — portanto, qualquer operação válida para <code>Animal</code> é válida para <code>Cachorro</code>.
+  </div>
+
+  <h3>Hierarquia em Jogos</h3>
+
+  <div class="hier">
+    <span class="sc">Entidade</span> &nbsp;<span class="cm">(superclasse base)</span><br>
+    &nbsp;├── <span class="sub">Personagem</span> &nbsp;<span class="cm">herda de Entidade</span><br>
+    &nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="sub">Heroi</span> &nbsp;<span class="cm">herda de Personagem</span><br>
+    &nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="sub">Inimigo</span> &nbsp;<span class="cm">herda de Personagem</span><br>
+    &nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── <span class="sub">Goblin</span><br>
+    &nbsp;│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── <span class="sub">Dragao</span><br>
+    &nbsp;└── <span class="sub">Projetil</span> &nbsp;<span class="cm">herda de Entidade</span>
+  </div>
+
+  <pre><code><span class="lang-label">C#</span><span class="cm">// Superclasse</span>
+<span class="kw">public class</span> <span class="cl">Personagem</span>
+{
+    <span class="kw">public</span> <span class="tp">string</span> nome;
+    <span class="kw">public</span> <span class="tp">int</span> vida;
+
+    <span class="kw">public virtual void</span> <span class="fn">Mover</span>()          <span class="cm">// virtual: pode ser sobrescrito</span>
+    {
+        <span class="cl">Debug</span>.<span class="fn">Log</span>(<span class="str">$"{nome} se moveu."</span>);
+    }
+}
+
+<span class="cm">// Subclasse — herda tudo de Personagem</span>
+<span class="kw">public class</span> <span class="cl">Heroi</span> : <span class="cl">Personagem</span>
+{
+    <span class="kw">public</span> <span class="tp">int</span> mana;              <span class="cm">// atributo exclusivo do Heroi</span>
+
+    <span class="kw">public void</span> <span class="fn">UsarHabilidade</span>()  <span class="cm">// método exclusivo do Heroi</span>
+    {
+        <span class="cl">Debug</span>.<span class="fn">Log</span>(<span class="str">"Habilidade usada!"</span>);
+    }
+}
+
+<span class="cm">// Heroi tem: nome, vida (herdados) + mana, UsarHabilidade (próprios)</span>
+<span class="cl">Heroi</span> h = <span class="kw">new</span> <span class="cl">Heroi</span>();
+h.nome = <span class="str">"Arthur"</span>;
+h.<span class="fn">Mover</span>();          <span class="cm">// método herdado</span>
+h.<span class="fn">UsarHabilidade</span>(); <span class="cm">// método próprio</span></code></pre>
+
+  <h3>Benefícios da Herança</h3>
+  <div class="card-grid">
+    <div class="card"><span class="card-icon">♻️</span><h4>Reaproveitamento de Código</h4><p>Código comum a várias classes fica centralizado na superclasse — manutenção em um lugar só.</p></div>
+    <div class="card"><span class="card-icon">🏗️</span><h4>Extensibilidade</h4><p>Novas funcionalidades são adicionadas sem modificar a superclasse — basta criar uma nova subclasse.</p></div>
+    <div class="card"><span class="card-icon">🔗</span><h4>Polimorfismo</h4><p>A herança é o mecanismo que <em>habilita</em> o polimorfismo de tipos, permitindo tratar objetos de subclasses como se fossem da superclasse.</p></div>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ Herança ≠ Polimorfismo</div>
+    Métodos herdados <strong>não são automaticamente polimórficos</strong>. Um método herdado sem sobrescrita simplesmente executa o comportamento da superclasse. O polimorfismo ocorre quando a subclasse <strong>redefine</strong> o método com comportamento próprio.
+  </div>
+
+  <h3>Herança em Java — extends</h3>
+  <pre><code><span class="lang-label">Java</span><span class="kw">public class</span> <span class="cl">Impressora</span> {
+    <span class="kw">public void</span> <span class="fn">imprimir</span>() {
+        <span class="cl">System</span>.out.<span class="fn">println</span>(<span class="str">"Imprimindo..."</span>);
+    }
+}
+
+<span class="cm">// Subclasse usando "extends"</span>
+<span class="kw">public class</span> <span class="cl">ImpressoraLaser</span> <span class="kw">extends</span> <span class="cl">Impressora</span> {
+    <span class="cm">// Herda imprimir() e pode sobrescrever</span>
+}</code></pre>
+</section>
+
+<!-- ═══════════════ POLIMORFISMO ═══════════════ -->
+<section id="polimorfismo">
+  <div class="section-label">Orientação a Objetos · 04</div>
+  <h2>🎭 Polimorfismo</h2>
+
+  <p><strong>Polimorfismo</strong> significa "muitas formas". Em POO, é a capacidade de objetos de classes diferentes responderem ao <strong>mesmo método</strong> com comportamentos distintos. É o resultado da combinação de dois mecanismos: <em>redefinição de métodos</em> e <em>ligação tardia</em>.</p>
+
+  <h3>Redefinição de Métodos (Override)</h3>
+  <p>Uma subclasse pode <strong>redefinir</strong> (sobrescrever) um método da superclasse que possua a mesma assinatura (mesmo nome, parâmetros e tipo de retorno), fornecendo uma implementação própria e especializada.</p>
+
+  <p>Em C#, isso exige:</p>
+  <p>
+    <span class="badge badge-gold">virtual</span> na superclasse — declara que o método pode ser sobrescrito.<br>
+    <span class="badge badge-blue">override</span> na subclasse — indica que o método está sobrescrevendo o da superclasse.
+  </p>
+
+  <pre><code><span class="lang-label">C#</span><span class="kw">public class</span> <span class="cl">Impressora</span>
+{
+    <span class="cm">// virtual: permite sobrescrita nas subclasses</span>
+    <span class="kw">public virtual void</span> <span class="fn">Imprimir</span>()
+    {
+        <span class="cl">Debug</span>.<span class="fn">Log</span>(<span class="str">"Imprimindo de forma genérica..."</span>);
+    }
+}
+
+<span class="kw">public class</span> <span class="cl">ImpressoraLaser</span> : <span class="cl">Impressora</span>
+{
+    <span class="kw">public override void</span> <span class="fn">Imprimir</span>()  <span class="cm">// redefine o método</span>
+    {
+        <span class="cl">Debug</span>.<span class="fn">Log</span>(<span class="str">"Imprimindo a laser..."</span>);
+    }
+}
+
+<span class="kw">public class</span> <span class="cl">ImpressoraJato</span> : <span class="cl">Impressora</span>
+{
+    <span class="kw">public override void</span> <span class="fn">Imprimir</span>()
+    {
+        <span class="cl">Debug</span>.<span class="fn">Log</span>(<span class="str">"Imprimindo a jato de tinta..."</span>);
+    }
+}
+
+<span class="kw">public class</span> <span class="cl">ImpressoraMatricial</span> : <span class="cl">Impressora</span>
+{
+    <span class="kw">public override void</span> <span class="fn">Imprimir</span>()
+    {
+        <span class="cl">Debug</span>.<span class="fn">Log</span>(<span class="str">"Imprimindo matricialmente..."</span>);
+    }
+}</code></pre>
+
+  <h3>Ligação Tardia (Late Binding)</h3>
+  <p>O polimorfismo depende da <strong>ligação tardia</strong>: a decisão de <em>qual versão do método</em> será executada não é tomada em tempo de compilação, mas sim <strong>em tempo de execução</strong>, com base no tipo real do objeto.</p>
+
+  <pre><code><span class="lang-label">C#</span><span class="cm">// Variável do tipo da superclasse,</span>
+<span class="cm">// mas apontando para objetos de subclasses diferentes</span>
+<span class="cl">Impressora</span>[] impressoras = {
+    <span class="kw">new</span> <span class="cl">ImpressoraLaser</span>(),
+    <span class="kw">new</span> <span class="cl">ImpressoraJato</span>(),
+    <span class="kw">new</span> <span class="cl">ImpressoraMatricial</span>()
+};
+
+<span class="kw">foreach</span> (<span class="cl">Impressora</span> imp <span class="kw">in</span> impressoras)
+{
+    imp.<span class="fn">Imprimir</span>();
+    <span class="cm">// Em tempo de execução, o C# decide qual Imprimir() chamar</span>
+    <span class="cm">// com base no tipo real de cada objeto — isso é late binding</span>
+}</code></pre>
+
+  <div class="callout">
+    <div class="callout-title">✦ O que é Late Binding</div>
+    Na <strong>ligação precoce (early binding)</strong>, o compilador já sabe qual método chamar. Na <strong>ligação tardia (late binding)</strong>, essa decisão é adiada para a execução. O polimorfismo por herança requer late binding — sem ele, o compilador sempre chamaria o método da superclasse, não da subclasse.
+  </div>
+
+  <h3>Polimorfismo em Jogos — Exemplo Prático</h3>
+  <pre><code><span class="lang-label">C#</span><span class="kw">public class</span> <span class="cl">Inimigo</span>
+{
+    <span class="kw">public virtual void</span> <span class="fn">Atacar</span>()
+    {
+        <span class="cl">Debug</span>.<span class="fn">Log</span>(<span class="str">"Inimigo ataca de forma básica."</span>);
+    }
+}
+
+<span class="kw">public class</span> <span class="cl">Goblin</span> : <span class="cl">Inimigo</span>
+{
+    <span class="kw">public override void</span> <span class="fn">Atacar</span>()
+    {
+        <span class="cl">Debug</span>.<span class="fn">Log</span>(<span class="str">"Goblin esfaqueia rapidamente!"</span>);
+    }
+}
+
+<span class="kw">public class</span> <span class="cl">Dragao</span> : <span class="cl">Inimigo</span>
+{
+    <span class="kw">public override void</span> <span class="fn">Atacar</span>()
+    {
+        <span class="cl">Debug</span>.<span class="fn">Log</span>(<span class="str">"Dragão cospe fogo!"</span>);
+    }
+}
+
+<span class="cm">// O mesmo loop funciona para qualquer Inimigo atual ou futuro</span>
+<span class="cl">List</span>&lt;<span class="cl">Inimigo</span>&gt; grupo = <span class="kw">new</span>() { <span class="kw">new</span> <span class="cl">Goblin</span>(), <span class="kw">new</span> <span class="cl">Dragao</span>() };
+<span class="kw">foreach</span> (<span class="cl">Inimigo</span> e <span class="kw">in</span> grupo) e.<span class="fn">Atacar</span>();</code></pre>
+
+  <h3>Classes e Métodos Abstratos</h3>
+  <p>Uma <strong>classe abstrata</strong> não pode ser instanciada diretamente — serve apenas como base para subclasses. Um <strong>método abstrato</strong> declara a assinatura sem implementação, obrigando cada subclasse a fornecer a sua própria.</p>
+
+  <pre><code><span class="lang-label">C#</span><span class="kw">public abstract class</span> <span class="cl">Inimigo</span>
+{
+    <span class="cm">// Abstrato: sem corpo — subclasses DEVEM implementar</span>
+    <span class="kw">public abstract void</span> <span class="fn">Atacar</span>();
+
+    <span class="cm">// Concreto: comportamento padrão compartilhado</span>
+    <span class="kw">public void</span> <span class="fn">Morrer</span>() { <span class="cl">Debug</span>.<span class="fn">Log</span>(<span class="str">"Inimigo morreu."</span>); }
+}
+
+<span class="kw">public class</span> <span class="cl">Goblin</span> : <span class="cl">Inimigo</span>
+{
+    <span class="kw">public override void</span> <span class="fn">Atacar</span>() { <span class="cl">Debug</span>.<span class="fn">Log</span>(<span class="str">"Esfaqueada!"</span>); }
+}</code></pre>
+</section>
+
+<!-- ═══════════════ INTERFACES ═══════════════ -->
+<section id="interfaces">
+  <div class="section-label">Orientação a Objetos · 05</div>
+  <h2>🔌 Herança Múltipla e Interfaces</h2>
+
+  <p>Em linguagens como C# e Java, uma classe pode herdar de <strong>apenas uma superclasse</strong> (herança simples). Mas frequentemente precisamos que uma classe possua comportamentos de múltiplas origens. Para isso existem as <strong>interfaces</strong>.</p>
+
+  <h3>O que é uma Interface</h3>
+  <p>Uma <strong>interface</strong> é um contrato: define um conjunto de métodos (e propriedades) que a classe implementadora <em>deve</em> fornecer, sem definir como. Uma classe pode implementar <strong>múltiplas interfaces</strong>, simulando herança múltipla de forma segura.</p>
+
+  <pre><code><span class="lang-label">C#</span><span class="cm">// Interfaces — contratos sem implementação</span>
+<span class="kw">public interface</span> <span class="cl">IDanificavel</span>
+{
+    <span class="kw">void</span> <span class="fn">ReceberDano</span>(<span class="tp">int</span> quantidade);
+}
+
+<span class="kw">public interface</span> <span class="cl">IMovivel</span>
+{
+    <span class="kw">void</span> <span class="fn">Mover</span>(<span class="tp">float</span> x, <span class="tp">float</span> y);
+}
+
+<span class="cm">// Classe que implementa DUAS interfaces</span>
+<span class="kw">public class</span> <span class="cl">Heroi</span> : <span class="cl">IDanificavel</span>, <span class="cl">IMovivel</span>
+{
+    <span class="kw">private</span> <span class="tp">int</span> vida = <span class="num">100</span>;
+
+    <span class="kw">public void</span> <span class="fn">ReceberDano</span>(<span class="tp">int</span> qtd) { vida -= qtd; }
+    <span class="kw">public void</span> <span class="fn">Mover</span>(<span class="tp">float</span> x, <span class="tp">float</span> y) { <span class="cm">/* move o personagem */</span> }
+}</code></pre>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th></th><th>Classe Abstrata</th><th>Interface</th></tr>
+      <tr><td><strong>Herança</strong></td><td>Apenas uma por classe</td><td>Múltiplas por classe</td></tr>
+      <tr><td><strong>Implementação</strong></td><td>Pode ter métodos concretos</td><td>Apenas assinaturas (C# moderno permite default)</td></tr>
+      <tr><td><strong>Atributos</strong></td><td>Sim</td><td>Não (apenas propriedades)</td></tr>
+      <tr><td><strong>Uso ideal</strong></td><td>Hierarquia com base comum</td><td>Capacidades/contratos transversais</td></tr>
+    </table>
+  </div>
+
+  <div class="callout">
+    <div class="callout-title">✦ No Unity</div>
+    Interfaces são muito usadas em Unity: <code>IDamageable</code>, <code>IInteractable</code>, <code>IPickupable</code>. Qualquer GameObject que implemente <code>IDamageable</code> pode receber dano, independentemente de sua hierarquia de classes.
+  </div>
+</section>
+
+<!-- ═══════════════ MODIFICADORES C# ═══════════════ -->
+<section id="modificadores">
+  <div class="section-label">C# · 06</div>
+  <h2>🛡️ Modificadores de Acesso em C#</h2>
+
+  <p>C# possui um conjunto rico de modificadores de acesso. Os três principais são <code>private</code>, <code>protected</code> e <code>public</code>, mas existem outros que ampliam o controle de visibilidade.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr>
+        <th>Modificador</th>
+        <th>Visibilidade</th>
+        <th>Uso típico</th>
+      </tr>
+      <tr>
+        <td><code>private</code></td>
+        <td>Somente na própria classe. É o nível <strong>mais restritivo</strong>.</td>
+        <td>Atributos internos que nunca devem ser acessados diretamente de fora.</td>
+      </tr>
+      <tr>
+        <td><code>protected</code></td>
+        <td>Na própria classe <strong>e nas classes derivadas</strong> (subclasses).</td>
+        <td>Membros que precisam ser acessados pelas subclasses mas não pelo código externo.</td>
+      </tr>
+      <tr>
+        <td><code>public</code></td>
+        <td>Qualquer classe, em qualquer lugar. <strong>Sem restrição.</strong></td>
+        <td>Interface pública do objeto — métodos e propriedades que o mundo exterior usa.</td>
+      </tr>
+      <tr>
+        <td><code>internal</code></td>
+        <td>Qualquer classe dentro do mesmo assembly (projeto).</td>
+        <td>Componentes internos do sistema que não devem ser expostos externamente.</td>
+      </tr>
+      <tr>
+        <td><code>protected internal</code></td>
+        <td>Dentro do mesmo assembly <strong>ou</strong> em classes derivadas.</td>
+        <td>Combinação de protected e internal.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ Equívoco Comum — public não é "inseguro"</div>
+    <code>public</code> não é pouco utilizado por questões de segurança. Ele é, na verdade, <strong>o modificador mais usado</strong> para métodos e propriedades que compõem a interface do objeto. O que deve ser limitado são os <em>atributos</em> internos, que ficam <code>private</code>.
+  </div>
+
+  <pre><code><span class="lang-label">C#</span><span class="kw">public class</span> <span class="cl">Animal</span>
+{
+    <span class="kw">private</span> <span class="tp">int</span> energiaInterna;       <span class="cm">// só Animal acessa</span>
+    <span class="kw">protected</span> <span class="tp">string</span> som;             <span class="cm">// Animal e subclasses acessam</span>
+    <span class="kw">public</span> <span class="tp">string</span> nome;               <span class="cm">// qualquer classe acessa</span>
+
+    <span class="kw">protected virtual void</span> <span class="fn">EmitirSom</span>() { <span class="cl">Debug</span>.<span class="fn">Log</span>(som); }
+}
+
+<span class="kw">public class</span> <span class="cl">Cachorro</span> : <span class="cl">Animal</span>
+{
+    <span class="kw">public</span> <span class="cl">Cachorro</span>()
+    {
+        som = <span class="str">"Au au!"</span>;               <span class="cm">// OK — protected é acessível aqui</span>
+        <span class="cm">// energiaInterna = 50;       → ERRO — private não é acessível</span>
+    }
+
+    <span class="kw">public override void</span> <span class="fn">EmitirSom</span>()
+    {
+        <span class="cl">Debug</span>.<span class="fn">Log</span>(<span class="str">$"{nome}: {som}"</span>);   <span class="cm">// nome (public) e som (protected)</span>
+    }
+}</code></pre>
+</section>
+
+<!-- ═══════════════ MÉTODOS E CONSTRUTORES ═══════════════ -->
+<section id="metodos">
+  <div class="section-label">Orientação a Objetos · 07</div>
+  <h2>⚙️ Métodos, Construtores e Modularização</h2>
+
+  <h3>Por que Modularizar com Métodos</h3>
+  <p>Métodos dividem um programa em <strong>unidades independentes e reutilizáveis</strong>. As principais motivações para modularizar são:</p>
+
+  <div class="card-grid">
+    <div class="card"><span class="card-icon">🚫</span><h4>Evitar Repetição</h4><p>Código escrito uma vez e chamado onde necessário — DRY: <em>Don't Repeat Yourself</em>.</p></div>
+    <div class="card"><span class="card-icon">♻️</span><h4>Reutilização</h4><p>Métodos bem escritos podem ser usados em contextos diferentes, inclusive em outros projetos.</p></div>
+    <div class="card"><span class="card-icon">🐛</span><h4>Facilidade de Debug</h4><p>Isolar comportamentos em métodos torna muito mais fácil encontrar e corrigir erros.</p></div>
+    <div class="card"><span class="card-icon">🏗️</span><h4>Manutenibilidade</h4><p>Alterar um método reflete em todos os pontos onde ele é chamado — manutenção centralizada.</p></div>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ Divisão em métodos FACILITA, não dificulta</div>
+    Dividir um programa em métodos torna a depuração e manutenção <strong>mais fáceis</strong>, não mais difíceis. Cada método tem um escopo bem definido — localizar um bug é muito mais simples do que em um bloco de código monolítico.
+  </div>
+
+  <h3>Métodos de Instância vs. Métodos Estáticos</h3>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th></th><th>Método de Instância</th><th>Método Estático</th></tr>
+      <tr><td><strong>Pertence a</strong></td><td>Um objeto específico</td><td>À classe em si (não a objetos)</td></tr>
+      <tr><td><strong>Acessa atributos de instância</strong></td><td>✅ Sim</td><td>❌ Não (só membros estáticos)</td></tr>
+      <tr><td><strong>Declaração</strong></td><td><code>public void Metodo()</code></td><td><code>public static void Metodo()</code></td></tr>
+      <tr><td><strong>Chamada</strong></td><td><code>objeto.Metodo()</code></td><td><code>Classe.Metodo()</code></td></tr>
+      <tr><td><strong>Exemplo C#/Unity</strong></td><td><code>transform.Translate()</code></td><td><code>Mathf.Sqrt()</code></td></tr>
+    </table>
+  </div>
+
+  <pre><code><span class="lang-label">C#</span><span class="kw">public class</span> <span class="cl">Calculadora</span>
+{
+    <span class="cm">// Método estático — não precisa de instância</span>
+    <span class="kw">public static</span> <span class="tp">float</span> <span class="fn">Distancia</span>(<span class="cl">Vector3</span> a, <span class="cl">Vector3</span> b)
+    {
+        <span class="kw">return</span> <span class="cl">Vector3</span>.<span class="fn">Distance</span>(a, b);
+    }
+}
+
+<span class="cm">// Chamada sem criar objeto</span>
+<span class="tp">float</span> dist = <span class="cl">Calculadora</span>.<span class="fn">Distancia</span>(posA, posB);</code></pre>
+
+  <h3>Construtores</h3>
+  <p>O <strong>construtor</strong> é um método especial chamado automaticamente quando um objeto é criado com <code>new</code>. Sua função é <strong>inicializar o estado do objeto</strong>. Ele tem o mesmo nome da classe e não possui tipo de retorno.</p>
+
+  <pre><code><span class="lang-label">C#</span><span class="kw">public class</span> <span class="cl">Inimigo</span>
+{
+    <span class="kw">public</span> <span class="tp">string</span> nome;
+    <span class="kw">public</span> <span class="tp">int</span> vida;
+
+    <span class="cm">// Construtor padrão</span>
+    <span class="kw">public</span> <span class="cl">Inimigo</span>()
+    {
+        nome = <span class="str">"Genérico"</span>;
+        vida = <span class="num">50</span>;
+    }
+
+    <span class="cm">// Construtor com parâmetros (sobrecarga)</span>
+    <span class="kw">public</span> <span class="cl">Inimigo</span>(<span class="tp">string</span> n, <span class="tp">int</span> v)
+    {
+        nome = n;
+        vida = v;
+    }
+}
+
+<span class="cl">Inimigo</span> e1 = <span class="kw">new</span> <span class="cl">Inimigo</span>();                    <span class="cm">// usa construtor padrão</span>
+<span class="cl">Inimigo</span> e2 = <span class="kw">new</span> <span class="cl">Inimigo</span>(<span class="str">"Goblin"</span>, <span class="num">30</span>);      <span class="cm">// usa construtor com parâmetros</span></code></pre>
+
+  <h3>Sobrecarga de Métodos (Overloading)</h3>
+  <p>A <strong>sobrecarga</strong> permite que uma classe tenha dois ou mais métodos com o <em>mesmo nome</em>, mas <em>assinaturas diferentes</em> (tipos ou quantidade de parâmetros). É resolvida em tempo de compilação — diferente do polimorfismo por herança.</p>
+
+  <pre><code><span class="lang-label">C#</span><span class="kw">public class</span> <span class="cl">Audio</span>
+{
+    <span class="kw">public void</span> <span class="fn">Tocar</span>(<span class="tp">string</span> clip) { <span class="cm">/* toca pelo nome */</span> }
+    <span class="kw">public void</span> <span class="fn">Tocar</span>(<span class="tp">int</span> id)       { <span class="cm">/* toca pelo ID */</span> }
+    <span class="kw">public void</span> <span class="fn">Tocar</span>(<span class="tp">string</span> clip, <span class="tp">float</span> volume) { <span class="cm">/* com volume */</span> }
+}</code></pre>
+</section>
+
+<!-- ═══════════════ PROTOTIPAGEM ═══════════════ -->
+<section id="prototipagem">
+  <div class="section-label">Design de Jogos · 08</div>
+  <h2>🧪 Prototipagem de Jogos</h2>
+
+  <p>Um <strong>protótipo</strong> é uma versão experimental e incompleta de um jogo, criada para testar hipóteses específicas antes de investir no desenvolvimento completo. O objetivo é <em>aprender rápido e barato</em>.</p>
+
+  <h3>Tipos de Protótipo por Foco</h3>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Tipo</th><th>Foco</th><th>Exemplos</th></tr>
+      <tr>
+        <td><strong>Mecânica</strong></td>
+        <td>Regras e funcionamento do jogo (core loop). Considerado de <strong>baixa fidelidade</strong>.</td>
+        <td>Protótipo de papel, simulações simples.</td>
+      </tr>
+      <tr>
+        <td><strong>Estética</strong></td>
+        <td>Atmosfera e aparência. Mais técnico, com elementos visuais/sonoros pré-definidos. Avalia a "suculência" da experiência.</td>
+        <td>Mockups, telas com arte conceitual.</td>
+      </tr>
+      <tr>
+        <td><strong>Tecnologia</strong></td>
+        <td>Limites do hardware/software. Usa versões incompletas que exageram situações para estressar o sistema.</td>
+        <td>Testes de performance, stress tests.</td>
+      </tr>
+      <tr>
+        <td><strong>Cinestética</strong></td>
+        <td>Responsividade ao jogador (aspecto da estética). Pode ser visual ou sonoro.</td>
+        <td>Storyboards, animações preliminares, efeitos sonoros de teste.</td>
+      </tr>
+    </table>
+  </div>
+
+  <h3>Tipos por Fidelidade e Versões</h3>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Versão</th><th>Fidelidade</th><th>Características</th><th>Público</th></tr>
+      <tr>
+        <td><strong>Baixa Fidelidade</strong></td>
+        <td>Inicial</td>
+        <td>Rápido e barato. Ideal para testar o core loop e mecânicas pontuais no início do projeto.</td>
+        <td>Equipe interna.</td>
+      </tr>
+      <tr>
+        <td><strong>Alpha</strong></td>
+        <td>Alta (próxima da final)</td>
+        <td>Versão bem próxima da final, pode ainda ter bugs. Suficientemente completa para o público-alvo.</td>
+        <td>Público externo (testers, early adopters).</td>
+      </tr>
+      <tr>
+        <td><strong>Beta (Alta Fidelidade)</strong></td>
+        <td>Alta (muito próxima da final)</td>
+        <td>Extremamente próxima do produto final. Foco em correção de bugs e polimento.</td>
+        <td>Programadores, investidores, testadores contratados.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ Atenção</div>
+    O protótipo de <strong>mecânica de papel</strong> é de <strong>baixa</strong> fidelidade — não de alta. É rápido e descartável, usado no início do projeto para validar regras sem custo de programação.
+  </div>
+</section>
+
+<!-- ═══════════════ MOTIVAÇÃO ═══════════════ -->
+<section id="motivacao">
+  <div class="section-label">Psicologia dos Jogos · 09</div>
+  <h2>🧠 Motivação dos Jogadores — Nick Yee</h2>
+
+  <p>O pesquisador <strong>Nick Yee</strong> identificou três grandes categorias de motivação em jogadores de MMOs, através do <em>Projeto Daedalus</em> (mais de 35.000 jogadores):</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Categoria</th><th>Subcomponentes</th><th>Perfil do Jogador</th></tr>
+      <tr>
+        <td><strong>Conquista</strong></td>
+        <td>Avanço (progressão), Mecânica (entender sistemas), Competição (PvP, rankings)</td>
+        <td>Quer progredir, dominar regras e superar outros jogadores.</td>
+      </tr>
+      <tr>
+        <td><strong>Social</strong></td>
+        <td>Socialização (conversa), Relacionamento (ajuda), Trabalho em equipe (guilds)</td>
+        <td>Quer se conectar, conversar, ajudar e pertencer a um grupo.</td>
+      </tr>
+      <tr>
+        <td><strong>Imersão</strong></td>
+        <td>Descoberta (explorar), Roleplay (alter ego), Customização (aparência), Escapismo (fuga da realidade)</td>
+        <td>Quer viver em um mundo alternativo, criar personagem e explorar.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="callout gold">
+    <div class="callout-title">★ The Sims e o Elemento Imersão</div>
+    O The Sims é orientado à <strong>imersão</strong>: o jogador cria um alter ego (customização e roleplay), vive em um mundo alternativo plausível e pode escapar da rotina (escapismo). O elemento conquista ou social são secundários neste jogo.
+  </div>
+</section>
+
+<!-- ═══════════════ MECÂNICAS ═══════════════ -->
+<section id="mecanicas">
+  <div class="section-label">Game Design · 10</div>
+  <h2>🎲 Mecânicas de Jogo</h2>
+
+  <p>As <strong>mecânicas</strong> são o conjunto de regras que define como o jogo funciona — o que o jogador pode e não pode fazer, e o que acontece como consequência de cada ação. São o núcleo do game design: sem mecânicas, não há jogo.</p>
+
+  <h3>Os Três Níveis de Mecânica</h3>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🔵</span>
+      <h4>Mecânicas Básicas</h4>
+      <p>Regras usadas <strong>constantemente ao longo de toda a partida</strong>. São os verbos fundamentais do jogo — o que o jogador faz a todo momento.</p>
+      <p style="margin-top:0.6rem;font-size:0.8rem;color:var(--accent4);">Xadrez: mover peças pelo tabuleiro.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🟡</span>
+      <h4>Mecânicas Primárias</h4>
+      <p>Regras que <strong>utilizam as mecânicas básicas</strong> para atingir o objetivo geral do jogo. São o caminho principal para a vitória.</p>
+      <p style="margin-top:0.6rem;font-size:0.8rem;color:var(--accent4);">Xadrez: capturar peças do adversário.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🟢</span>
+      <h4>Mecânicas Secundárias</h4>
+      <p>Regras que <strong>viabilizam atingir o objetivo</strong>, mas cujo uso <strong>não é obrigatório</strong>. Expandem as possibilidades estratégicas.</p>
+      <p style="margin-top:0.6rem;font-size:0.8rem;color:var(--accent4);">Xadrez: promoção do peão à dama (opcional).</p>
+    </div>
+  </div>
+
+  <h3>Exemplos em Outros Jogos</h3>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>Jogo</th><th>Mecânica Básica</th><th>Mecânica Primária</th><th>Mecânica Secundária</th></tr>
+      <tr>
+        <td><strong>Xadrez</strong></td>
+        <td>Mover peças</td>
+        <td>Capturar peças / xeque-mate</td>
+        <td>Promoção do peão, roque</td>
+      </tr>
+      <tr>
+        <td><strong>Super Mario</strong></td>
+        <td>Correr e pular</td>
+        <td>Alcançar o fim da fase / salvar a princesa</td>
+        <td>Coletar moedas, power-ups</td>
+      </tr>
+      <tr>
+        <td><strong>RPG Genérico</strong></td>
+        <td>Mover personagem, selecionar ações</td>
+        <td>Derrotar inimigos / completar a história</td>
+        <td>Crafting, side quests, colecionáveis</td>
+      </tr>
+    </table>
+  </div>
+
+  <h3>Mecânicas e Regras no Game Design</h3>
+  <p>Mecânicas bem projetadas criam o chamado <strong>core gameplay loop</strong> — o ciclo central de ação que o jogador repete: <em>Agir → Resultado → Nova situação → Agir de novo</em>. Um loop envolvente é a base de qualquer jogo duradouro.</p>
+
+  <div class="callout">
+    <div class="callout-title">✦ Mecânica, Dinâmica e Estética (MDA)</div>
+    O framework MDA (Hunicke et al.) organiza o design em três camadas: <strong>Mecânicas</strong> (as regras), <strong>Dinâmicas</strong> (o comportamento emergente das mecânicas em jogo) e <strong>Estética</strong> (as emoções que o jogo evoca no jogador). Projetar boas mecânicas é projetar as emoções que o jogador vai sentir.
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="callout info">
+    <div class="callout-title">📋 Resumo dos Pilares POO</div>
+    <strong>Encapsulamento:</strong> caixa preta, acesso via métodos, modificadores private/protected/public.<br>
+    <strong>Herança:</strong> "é um", reaproveitamento de código, extends/subclasse/superclasse.<br>
+    <strong>Polimorfismo:</strong> redefinição (override) + ligação tardia (late binding) = mesmo método, comportamentos diferentes.<br>
+    <strong>Abstração:</strong> modelar só o que é relevante, classes e métodos abstratos.
+  </div>
+</section>
+
+<a href="#" class="back-top">↑ voltar ao topo</a>
+</main>
+
+</body>
+</html>

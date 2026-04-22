@@ -3,22 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Material de Estudos — Game Engines & Gestão de Jogos</title>
+<title>Materiais de Estudo — Jogos Digitais</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0c0e14;
-    --surface: #13161f;
-    --surface2: #1a1e2b;
-    --border: #252a3a;
-    --accent: #4fffb0;
-    --accent2: #ff6b6b;
-    --accent3: #7b9cff;
-    --accent4: #ffd166;
-    --text: #d8dce8;
-    --text-muted: #7a8099;
-    --text-dim: #4a5068;
-    --heading: #f0f2f8;
+    --bg: #0b0d18;
+    --surface: #12151f;
+    --surface2: #191d2a;
+    --border: #222736;
+    --accent1: #4fffb0;
+    --accent2: #7b9cff;
+    --text: #d4d8e8;
+    --text-muted: #767fa0;
+    --text-dim: #3e4860;
+    --heading: #eef0fa;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -27,898 +25,274 @@
     background: var(--bg);
     color: var(--text);
     font-family: 'Lora', Georgia, serif;
-    font-size: 16px;
-    line-height: 1.75;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
   }
 
-  /* --- HEADER --- */
-  header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 3rem 2rem 2rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  header::before {
+  /* background grid */
+  body::before {
     content: '';
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, rgba(79,255,176,0.07) 0%, transparent 70%);
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(123,156,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(123,156,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
     pointer-events: none;
+    z-index: 0;
   }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 780px;
+  }
+
+  /* HEADER */
+  .site-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
   .header-tag {
     display: inline-block;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: rgba(79,255,176,0.08);
-    border: 1px solid rgba(79,255,176,0.25);
-    border-radius: 2px;
-    padding: 0.3rem 0.8rem;
-    margin-bottom: 1.2rem;
-  }
-  header h1 {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: clamp(1.8rem, 4vw, 3rem);
-    color: var(--heading);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-  }
-  header h1 span { color: var(--accent); }
-  header p {
-    margin-top: 0.8rem;
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    font-family: 'IBM Plex Mono', monospace;
-  }
-
-  /* --- NAV --- */
-  nav {
-    background: var(--surface2);
-    border-bottom: 1px solid var(--border);
-    padding: 0.6rem 2rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    justify-content: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  nav a {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-    text-decoration: none;
-    padding: 0.3rem 0.7rem;
-    border-radius: 2px;
-    border: 1px solid transparent;
-    transition: all 0.2s;
-  }
-  nav a:hover { color: var(--accent); border-color: rgba(79,255,176,0.3); background: rgba(79,255,176,0.05); }
-
-  /* --- MAIN LAYOUT --- */
-  main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 3rem 2rem 5rem;
-  }
-
-  /* --- SECTION --- */
-  section {
-    margin-bottom: 5rem;
-    scroll-margin-top: 60px;
-  }
-
-  .section-label {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 0.65rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--text-dim);
-    margin-bottom: 0.5rem;
-  }
-
-  h2 {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 1.75rem;
-    color: var(--heading);
-    letter-spacing: -0.02em;
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-  }
-  h2 .icon {
-    font-style: normal;
-    font-size: 1.2rem;
-    filter: none;
-  }
-
-  h3 {
-    font-family: 'Syne', sans-serif;
-    font-weight: 600;
-    font-size: 1.1rem;
-    color: var(--heading);
-    margin: 2rem 0 0.8rem;
-    letter-spacing: -0.01em;
-  }
-  h3::before {
-    content: '▸ ';
-    color: var(--accent);
-    font-size: 0.85em;
-  }
-
-  p { margin-bottom: 1rem; color: var(--text); }
-
-  strong { color: var(--heading); font-weight: 600; }
-
-  em { color: var(--accent4); font-style: italic; }
-
-  /* --- CALLOUT BOXES --- */
-  .callout {
-    background: var(--surface);
+    color: var(--text-muted);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 4px;
-    padding: 1.2rem 1.4rem;
-    margin: 1.5rem 0;
-    font-size: 0.95rem;
+    border-radius: 2px;
+    padding: 0.28rem 0.8rem;
+    margin-bottom: 1.4rem;
   }
-  .callout.warn { border-left-color: var(--accent2); }
-  .callout.info { border-left-color: var(--accent3); }
-  .callout.gold { border-left-color: var(--accent4); }
 
-  .callout-title {
+  .site-header h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--heading);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 0.9rem;
+  }
+
+  .site-header p {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    margin-bottom: 0.6rem;
-    color: var(--accent);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
   }
-  .callout.warn .callout-title { color: var(--accent2); }
-  .callout.info .callout-title { color: var(--accent3); }
-  .callout.gold .callout-title { color: var(--accent4); }
 
-  /* --- GRID CARDS --- */
-  .card-grid {
+  /* CARDS */
+  .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1rem;
-    margin: 1.5rem 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
   }
+
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 1.2rem 1.4rem;
-    transition: border-color 0.2s;
+    border-radius: 8px;
+    padding: 2rem 1.8rem 1.8rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.2s;
   }
-  .card:hover { border-color: rgba(79,255,176,0.3); }
-  .card-icon { font-size: 1.4rem; margin-bottom: 0.6rem; display: block; }
-  .card h4 {
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card-1::before { background: radial-gradient(ellipse at 0% 0%, rgba(79,255,176,0.06) 0%, transparent 65%); }
+  .card-2::before { background: radial-gradient(ellipse at 0% 0%, rgba(123,156,255,0.06) 0%, transparent 65%); }
+
+  .card:hover { transform: translateY(-3px); }
+  .card-1:hover { border-color: rgba(79,255,176,0.4); }
+  .card-2:hover { border-color: rgba(123,156,255,0.4); }
+  .card:hover::before { opacity: 1; }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .card-code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+    border: 1px solid;
+  }
+  .card-1 .card-code { color: var(--accent1); border-color: rgba(79,255,176,0.3); background: rgba(79,255,176,0.07); }
+  .card-2 .card-code { color: var(--accent2); border-color: rgba(123,156,255,0.3); background: rgba(123,156,255,0.07); }
+
+  .card-emoji {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .card h2 {
     font-family: 'Syne', sans-serif;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 1.25rem;
     color: var(--heading);
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: block;
   }
-  .card p { font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.6; }
 
-  /* --- TABLE --- */
-  .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9rem;
+  .card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin: 0;
+    flex-grow: 1;
   }
-  th {
-    background: var(--surface2);
-    color: var(--accent);
+
+  .card-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+  }
+
+  .topic {
     font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.72rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.45rem;
+    border-radius: 2px;
+    background: var(--surface2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+
+  .card-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+  }
+
+  .card-arrow span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--border);
-    text-align: left;
+    transition: color 0.2s;
   }
-  td {
-    padding: 0.7rem 1rem;
-    border: 1px solid var(--border);
-    vertical-align: top;
-    line-height: 1.6;
-  }
-  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .card-1 .card-arrow span { color: var(--accent1); }
+  .card-2 .card-arrow span { color: var(--accent2); }
 
-  /* --- CODE --- */
-  pre {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 1.2rem 1.4rem;
-    overflow-x: auto;
-    margin: 1.5rem 0;
+  .arrow-icon {
+    font-size: 1rem;
+    transition: transform 0.2s;
   }
-  code {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.82rem;
-    line-height: 1.7;
-    color: var(--accent3);
-  }
-  .kw { color: var(--accent2); }
-  .cm { color: var(--text-dim); font-style: italic; }
-  .str { color: var(--accent4); }
-  .num { color: var(--accent); }
-  .fn { color: #c9a0ff; }
+  .card-1 .arrow-icon { color: var(--accent1); }
+  .card-2 .arrow-icon { color: var(--accent2); }
+  .card:hover .arrow-icon { transform: translateX(5px); }
 
-  /* --- TAG BADGE --- */
-  .badge {
-    display: inline-block;
+  /* FOOTER */
+  footer {
+    text-align: center;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.15rem 0.5rem;
-    border-radius: 2px;
-    margin: 0 0.2rem 0.2rem 0;
-  }
-  .badge-green { background: rgba(79,255,176,0.1); color: var(--accent); border: 1px solid rgba(79,255,176,0.25); }
-  .badge-red   { background: rgba(255,107,107,0.1); color: var(--accent2); border: 1px solid rgba(255,107,107,0.25); }
-  .badge-blue  { background: rgba(123,156,255,0.1); color: var(--accent3); border: 1px solid rgba(123,156,255,0.25); }
-  .badge-gold  { background: rgba(255,209,102,0.1); color: var(--accent4); border: 1px solid rgba(255,209,102,0.25); }
-
-  /* --- DIVIDER --- */
-  .divider {
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--border), transparent);
-    margin: 2.5rem 0;
-  }
-
-  /* --- PILLAR VISUAL --- */
-  .pillar-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin: 1.5rem 0;
-  }
-  .pillar {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 1.2rem;
-    text-align: center;
-  }
-  .pillar-num {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 2.5rem;
-    line-height: 1;
-    margin-bottom: 0.4rem;
-  }
-  .pillar h4 { font-family: 'Syne', sans-serif; font-size: 0.9rem; color: var(--heading); margin-bottom: 0.4rem; }
-  .pillar p { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
-
-  /* --- BACK TO TOP --- */
-  .back-top {
-    display: block;
-    text-align: center;
-    margin-top: 2rem;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--text-dim);
-    text-decoration: none;
     letter-spacing: 0.1em;
+    color: var(--text-dim);
   }
-  .back-top:hover { color: var(--accent); }
 
-  @media (max-width: 600px) {
-    .pillar-row { grid-template-columns: 1fr; }
-    .card-grid { grid-template-columns: 1fr; }
-    nav { gap: 0.3rem; }
-    nav a { font-size: 0.62rem; padding: 0.25rem 0.5rem; }
+  @media (max-width: 560px) {
+    .cards { grid-template-columns: 1fr; }
+    .site-header h1 { font-size: 1.7rem; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-tag">Game Engines · Gestão de Projetos · Design</div>
-  <h1>Material de Estudos<br><span>Completo</span></h1>
-  <p>// ferramentas · prototipagem · motivação · criatividade · indie · GML</p>
-</header>
+<div class="wrapper">
 
-<nav>
-  <a href="#discord">Discord</a>
-  <a href="#trello">Trello</a>
-  <a href="#prototipagem">Prototipagem</a>
-  <a href="#balanceamento">Balanceamento</a>
-  <a href="#matematica">Matemática</a>
-  <a href="#colaborativo">Trabalho Colaborativo</a>
-  <a href="#motivacao">Motivação</a>
-  <a href="#violencia">Violência</a>
-  <a href="#indie">Jogos Indie</a>
-  <a href="#gml">GML</a>
-  <a href="#criatividade">Criatividade</a>
-</nav>
+  <header class="site-header">
+    <div class="header-tag">Jogos Digitais · USCS</div>
+    <h1>Materiais<br>de Estudo</h1>
+    <p>// selecione a disciplina</p>
+  </header>
 
-<main>
+  <div class="cards">
 
-<!-- ─────────────────────────── DISCORD ─────────────────────────── -->
-<section id="discord">
-  <div class="section-label">Ferramentas de Gestão · 01</div>
-  <h2><span class="icon">💬</span> Discord no Desenvolvimento de Jogos</h2>
+    <a href="jog1_game_engines.html" class="card card-1">
+      <div class="card-meta">
+        <span class="card-code">1JOG</span>
+        <span class="card-emoji">🎮</span>
+      </div>
+      <h2>Game Engines</h2>
+      <p>Ferramentas de gestão, prototipagem, motivação de jogadores, jogos indie, GML e técnicas de criatividade.</p>
+      <div class="card-topics">
+        <span class="topic">Discord</span>
+        <span class="topic">Trello</span>
+        <span class="topic">Kanban</span>
+        <span class="topic">Prototipagem</span>
+        <span class="topic">Nick Yee</span>
+        <span class="topic">Indie</span>
+        <span class="topic">GML</span>
+        <span class="topic">Brainstorm</span>
+      </div>
+      <div class="card-arrow">
+        <span>Acessar material</span>
+        <span class="arrow-icon">→</span>
+      </div>
+    </a>
 
-  <p>O <strong>Discord</strong> é uma plataforma de comunicação baseada em <strong>VoIP (Voice over Internet Protocol)</strong>, que nasceu voltada para o público gamer e hoje é amplamente usada em times de desenvolvimento. Ele funciona como um hub de comunicação que reúne texto, voz, vídeo e streaming em um único ambiente.</p>
+    <a href="jog3_prog_3d.html" class="card card-2">
+      <div class="card-meta">
+        <span class="card-code">3JOG</span>
+        <span class="card-emoji">🧱</span>
+      </div>
+      <h2>Prog 3D</h2>
+      <p>Orientação a objetos em C# e Java: herança, polimorfismo, encapsulamento, interfaces e mecânicas de jogo.</p>
+      <div class="card-topics">
+        <span class="topic">POO</span>
+        <span class="topic">Herança</span>
+        <span class="topic">Polimorfismo</span>
+        <span class="topic">Encapsulamento</span>
+        <span class="topic">Interfaces</span>
+        <span class="topic">C#</span>
+        <span class="topic">Late Binding</span>
+        <span class="topic">Mecânicas</span>
+      </div>
+      <div class="card-arrow">
+        <span>Acessar material</span>
+        <span class="arrow-icon">→</span>
+      </div>
+    </a>
 
-  <h3>Estrutura: Servidores e Canais</h3>
-  <p>A organização no Discord se dá por meio de <strong>servidores</strong> — espaços criados por qualquer usuário. Dentro de cada servidor existem <strong>canais de texto</strong> e <strong>canais de voz</strong>, que permitem comunicação segmentada por tema ou equipe. Para ingressar em um servidor, o usuário precisa de uma conta na plataforma e de um <strong>link de convite</strong>.</p>
-
-  <h3>Cargos e Permissões</h3>
-  <p>Um dos recursos centrais do Discord para gestão de times é o sistema de <strong>cargos (roles)</strong>. Com ele, o administrador do servidor pode criar hierarquias, atribuir permissões específicas a cada cargo e controlar o que cada membro pode ver ou fazer — como enviar mensagens em determinados canais, gerenciar membros, banir usuários, entre outros.</p>
-
-  <h3>Bots e Webhooks</h3>
-  <p>O Discord suporta a criação de <strong>bots</strong> — sistemas automatizados que enviam mensagens, atualizações, notificações e executam ações programadas em canais de texto. Os bots são integrados via API e ampliam enormemente as funcionalidades do servidor. Além disso, os <strong>webhooks</strong> permitem que serviços externos postem mensagens automaticamente em canais específicos (por exemplo, notificações de builds ou deploys).</p>
-
-  <div class="callout warn">
-    <div class="callout-title">⚠ Atenção</div>
-    Bots no Discord <strong>não</strong> se limitam a uma "bot list" oficial. Qualquer desenvolvedor pode criar e hospedar um bot personalizado usando a API do Discord e integrá-lo a qualquer servidor.
   </div>
 
-  <h3>Uso em Desenvolvimento de Jogos</h3>
-  <p>Estúdios e desenvolvedores usam o Discord para manter comunicação constante com a comunidade de jogadores: coletando <strong>feedback</strong>, divulgando atualizações, anunciando novidades e mantendo canais de suporte. Para times internos, centraliza discussões técnicas, compartilhamento de assets e coordenação de sprints.</p>
+  <footer>// todos os materiais gerados com base no conteúdo das provas</footer>
 
-  <div class="card-grid">
-    <div class="card"><span class="card-icon">🎙️</span><h4>VoIP e Streaming</h4><p>Suporte a chamadas de voz em grupo, videochamadas e transmissão de tela (go live / streaming).</p></div>
-    <div class="card"><span class="card-icon">🤖</span><h4>Bots Automatizados</h4><p>Bots enviam mensagens automáticas, monitoram canais, executam comandos e integram serviços externos.</p></div>
-    <div class="card"><span class="card-icon">🔑</span><h4>Sistema de Cargos</h4><p>Controle granular de permissões por cargo, aplicado individualmente a cada membro do servidor.</p></div>
-    <div class="card"><span class="card-icon">🔗</span><h4>Convite por Link</h4><p>Acesso a servidores via link de convite único, que pode ter prazo de validade e limite de usos.</p></div>
-  </div>
-</section>
+</div>
 
-<!-- ─────────────────────────── TRELLO ─────────────────────────── -->
-<section id="trello">
-  <div class="section-label">Ferramentas de Gestão · 02</div>
-  <h2><span class="icon">📋</span> Trello e o Método Kanban</h2>
-
-  <p>O <strong>Trello</strong> é uma ferramenta gratuita de gerenciamento de projetos baseada em <strong>quadros virtuais (boards)</strong>. Disponível para web, desktop e mobile, é extremamente versátil e pode ser adaptada para qualquer tipo de projeto — individual ou em equipe.</p>
-
-  <h3>O Método Kanban</h3>
-  <p>O Trello implementa o <strong>kanban</strong>, um método visual de gestão de fluxo de trabalho. A ideia central é representar o progresso das tarefas como cartões que se movem por colunas, onde cada coluna representa um estado do fluxo (ex.: <em>A Fazer → Em Progresso → Concluído</em>). Isso torna o estado do projeto imediatamente visível para toda a equipe.</p>
-
-  <div class="callout">
-    <div class="callout-title">✦ Por que o Kanban funciona</div>
-    O kanban é eficaz porque <strong>externaliza o status do trabalho</strong>: em vez de cada membro precisar reportar o que está fazendo, o quadro fala por si. Identifica gargalos rapidamente e mantém o time alinhado sem reuniões excessivas.
-  </div>
-
-  <h3>Estrutura do Trello</h3>
-
-  <div class="table-wrap">
-    <table>
-      <tr><th>Elemento</th><th>O que é</th><th>Uso típico em games</th></tr>
-      <tr><td><strong>Board (Quadro)</strong></td><td>Espaço principal de um projeto</td><td>Um por projeto ou fase do jogo</td></tr>
-      <tr><td><strong>Lista (Coluna)</strong></td><td>Etapa do fluxo de trabalho</td><td>Backlog / Desenvolvimento / Teste / Concluído</td></tr>
-      <tr><td><strong>Cartão</strong></td><td>Unidade de tarefa</td><td>Feature, bug, asset a criar</td></tr>
-      <tr><td><strong>Checklist</strong></td><td>Subtarefas dentro de um cartão</td><td>Passos para implementar uma mecânica</td></tr>
-      <tr><td><strong>Membro</strong></td><td>Usuário atribuído a um cartão</td><td>Responsável pela tarefa</td></tr>
-    </table>
-  </div>
-
-  <h3>Visibilidade e Permissões</h3>
-  <p>No Trello, cada board tem uma configuração de <strong>visibilidade</strong>:</p>
-  <p>
-    <span class="badge badge-red">Privado</span> Apenas membros convidados visualizam e editam.<br>
-    <span class="badge badge-gold">Time</span> Todos do time podem ver e editar.<br>
-    <span class="badge badge-blue">Público</span> Qualquer pessoa na internet pode <strong>visualizar</strong>, mas <strong>não necessariamente editar</strong> — edição requer ser membro do board.
-  </p>
-
-  <div class="callout warn">
-    <div class="callout-title">⚠ Atenção</div>
-    Quando a visibilidade é "pública", qualquer pessoa pode <strong>visualizar os membros e o conteúdo do quadro</strong>, mas <strong>não pode alterar</strong> os cartões sem ser um membro com permissão de edição.
-  </div>
-
-  <h3>Flexibilidade Metodológica</h3>
-  <p>O Trello <strong>não impõe uma metodologia</strong>. Cada quadro pode ter suas próprias regras e estrutura de colunas. Embora seja muito usado com Scrum e Kanban, nada impede um uso personalizado, com listas que representem fases específicas de um pipeline de game dev (ex.: <em>Concept → Whitebox → Art → Polishing → Gold</em>).</p>
-
-  <h3>Integrações (Power-Ups)</h3>
-  <p>O Trello suporta integração com diversas ferramentas externas via <strong>Power-Ups</strong>, como Google Drive, Slack, Jira, GitHub e outras. A versão gratuita permite um Power-Up por board; a versão premium libera todos ilimitadamente.</p>
-</section>
-
-<!-- ─────────────────────────── PROTOTIPAGEM ─────────────────────────── -->
-<section id="prototipagem">
-  <div class="section-label">Design de Jogos · 03</div>
-  <h2><span class="icon">🧪</span> Prototipagem de Jogos</h2>
-
-  <p>Um <strong>protótipo</strong> é uma versão incompleta e experimental de um jogo, criada para testar hipóteses específicas sem o custo de desenvolver o produto completo. Prototipar é uma prática essencial no game design: falhar cedo e barato é melhor do que falhar tarde e caro.</p>
-
-  <h3>Tipos de Protótipo por Foco</h3>
-  <p>Cada tipo de protótipo investiga um aspecto diferente do jogo:</p>
-
-  <div class="card-grid">
-    <div class="card">
-      <span class="card-icon">⚙️</span>
-      <h4>Protótipo de Mecânica</h4>
-      <p>Foca nas <strong>regras e no funcionamento</strong> do jogo. Testa o core gameplay loop. Pode ser um protótipo de papel ou uma simulação simples — é considerado de <strong>baixa fidelidade</strong>.</p>
-    </div>
-    <div class="card">
-      <span class="card-icon">🎨</span>
-      <h4>Protótipo de Estética</h4>
-      <p>Foca na <strong>atmosfera e aparência</strong> do jogo. É mais técnico e possui elementos visuais e sonoros já pré-definidos, avaliando a "suculência" (juice) da experiência.</p>
-    </div>
-    <div class="card">
-      <span class="card-icon">💻</span>
-      <h4>Protótipo de Tecnologia</h4>
-      <p>Foca nas <strong>habilidades técnicas do hardware/software</strong>. Usa versões incompletas do jogo que exageram situações para testar os <strong>limites do sistema</strong>.</p>
-    </div>
-    <div class="card">
-      <span class="card-icon">🕹️</span>
-      <h4>Protótipo de Cinestética</h4>
-      <p>Aspecto da estética; foca na <strong>responsividade</strong> do jogo ao jogador. Pode ser visual (storyboard, animação) ou sonoro (música, efeitos).</p>
-    </div>
-  </div>
-
-  <h3>Tipos de Protótipo por Fidelidade</h3>
-  <p>A "fidelidade" indica o quanto o protótipo se aproxima do produto final:</p>
-
-  <div class="table-wrap">
-    <table>
-      <tr><th>Fidelidade</th><th>Características</th><th>Quando usar</th></tr>
-      <tr>
-        <td><span class="badge badge-green">Baixa Fidelidade</span></td>
-        <td>Protótipos de papel, wireframes, simulações abstratas. Rápidos e baratos de fazer.</td>
-        <td>Início do projeto; testar o core loop ou mecânicas pontuais antes de qualquer investimento técnico.</td>
-      </tr>
-      <tr>
-        <td><span class="badge badge-gold">Alta Fidelidade (Beta)</span></td>
-        <td>Muito próximo da versão final. Praticamente todas as features implementadas. Gráficos e sons quase definitivos.</td>
-        <td>Fase de polimento e validação com investidores, testadores contratados e público-alvo selecionado.</td>
-      </tr>
-    </table>
-  </div>
-
-  <h3>Versões Alpha e Beta</h3>
-
-  <div class="table-wrap">
-    <table>
-      <tr><th>Versão</th><th>Também chamado de</th><th>Descrição</th><th>Público</th></tr>
-      <tr>
-        <td><strong>Alpha</strong></td>
-        <td>Protótipo de testes</td>
-        <td>Versão bem próxima da final, mas ainda com bugs. Todas as mecânicas principais estão presentes.</td>
-        <td>Pode ser usada por pessoas do <strong>público-alvo externo</strong> (early access, testers).</td>
-      </tr>
-      <tr>
-        <td><strong>Beta</strong></td>
-        <td>Alta fidelidade</td>
-        <td>Extremamente próxima da versão final. Foco em correção de bugs e balanceamento.</td>
-        <td>Programadores, investidores, testadores contratados — e frequentemente o público geral.</td>
-      </tr>
-    </table>
-  </div>
-
-  <div class="callout info">
-    <div class="callout-title">💡 Dica de Prova</div>
-    O protótipo de <strong>mecânica de papel</strong> é de <strong>baixa</strong> fidelidade, não alta. Protótipos de papel são rápidos, descartáveis e ideais para testar regras sem custo de desenvolvimento.
-  </div>
-</section>
-
-<!-- ─────────────────────────── BALANCEAMENTO ─────────────────────────── -->
-<section id="balanceamento">
-  <div class="section-label">Design de Jogos · 04</div>
-  <h2><span class="icon">⚖️</span> Balanceamento de Jogos</h2>
-
-  <p>O <strong>balanceamento</strong> é o processo de ajustar parâmetros do jogo (dano, velocidade, custo de recursos, cooldowns, etc.) para garantir que a experiência seja <strong>justa, desafiadora e divertida</strong>. Um jogo mal balanceado pode ser fácil demais (entediante), difícil demais (frustrante) ou favorecer certas estratégias/personagens de forma injusta.</p>
-
-  <h3>Por que Balancear?</h3>
-  <p>O objetivo central é garantir que o <strong>resultado do jogo reflita o desempenho do jogador</strong>, não uma vantagem embutida no design. Em jogos competitivos (multiplayer), isso é especialmente crítico: se um personagem ou arma é claramente superior, os jogadores convergem para aquela opção, eliminando a diversidade estratégica.</p>
-
-  <h3>Estratégias de Balanceamento</h3>
-  <p>
-    <strong>Iteração constante:</strong> Cada update de conteúdo novo (personagens, mapas, armas) exige rebalanceamento do que já existe. Os times utilizam dados coletados de partidas reais para identificar desequilíbrios.<br><br>
-    <strong>Playtesting:</strong> Sessões de jogo com jogadores reais (usando protótipos) são a principal fonte de informação sobre o equilíbrio percebido.<br><br>
-    <strong>Análise de dados:</strong> Taxa de vitória por personagem, tempo médio de partida, builds mais usadas — dados quantitativos revelam desequilíbrios que o playtesting qualitativo pode não capturar.
-  </p>
-
-  <div class="callout gold">
-    <div class="callout-title">★ Conceito-chave</div>
-    Balanceamento não significa que tudo seja <em>igual</em>, mas que tudo seja <em>viável</em>. Diferentes estilos de jogo podem ser igualmente eficazes por caminhos diferentes — isso é balanceamento por <strong>diversidade estratégica</strong>.
-  </div>
-</section>
-
-<!-- ─────────────────────────── MATEMATICA ─────────────────────────── -->
-<section id="matematica">
-  <div class="section-label">Fundamentos Técnicos · 05</div>
-  <h2><span class="icon">📐</span> Recursos Matemáticos em Jogos</h2>
-
-  <p>A matemática é onipresente no desenvolvimento de jogos. Longe de ser apenas um componente técnico, ela está presente em praticamente todos os sistemas: física, colisão, IA, câmera, shaders, animação e jogabilidade.</p>
-
-  <h3>Áreas de Aplicação</h3>
-
-  <div class="card-grid">
-    <div class="card"><span class="card-icon">📏</span><h4>Álgebra Linear</h4><p>Vetores e matrizes para posição, rotação, escala e transformações de objetos no mundo 3D/2D.</p></div>
-    <div class="card"><span class="card-icon">🏃</span><h4>Equações de Movimento</h4><p>Física baseada em equações reais (cinemática, dinâmica) adaptadas para o contexto do jogo — velocidade, aceleração, gravidade.</p></div>
-    <div class="card"><span class="card-icon">💥</span><h4>Detecção de Colisão</h4><p>Cálculos geométricos (AABB, círculos, raycasting) para detectar interseção entre objetos.</p></div>
-    <div class="card"><span class="card-icon">🎲</span><h4>Aleatoriedade (RNG)</h4><p>Distribuição probabilística para loot, críticos, spawn de inimigos e eventos aleatórios.</p></div>
-    <div class="card"><span class="card-icon">🎥</span><h4>Trigonometria</h4><p>Ângulos, rotações, movimento circular, cálculo de direção entre objetos.</p></div>
-    <div class="card"><span class="card-icon">⚡</span><h4>Otimização</h4><p>Algoritmos eficientes reduzem o custo computacional — essencial para manter o framerate estável.</p></div>
-  </div>
-
-  <h3>Equações Físicas em Jogos</h3>
-  <p>Ao contrário do que pode parecer, as <strong>equações do mundo real são perfeitamente adequadas</strong> para jogos — elas são apenas <strong>adaptadas e simplificadas</strong>. Por exemplo, a gravidade real é usada, mas pode ser ajustada (jogos de plataforma usam gravidade mais forte na queda para dar sensação de peso). Não há uma física "exclusiva de jogos" — há física real com parâmetros ajustados para a experiência desejada.</p>
-
-  <pre><code><span class="cm">// Exemplo simples: física de queda em GML/pseudocódigo</span>
-<span class="kw">var</span> gravidade = <span class="num">0.5</span>;
-velocidade_y += gravidade;          <span class="cm">// acelera para baixo</span>
-y += velocidade_y;                  <span class="cm">// atualiza posição</span>
-
-<span class="cm">// Pulo</span>
-<span class="kw">if</span> (<span class="fn">keyboard_check_pressed</span>(vk_space)) {
-    velocidade_y = -<span class="num">10</span>;            <span class="cm">// impulso para cima</span>
-}</code></pre>
-
-  <h3>Performance e Otimização</h3>
-  <p>Um planejamento matemático cuidadoso impacta diretamente na <strong>performance do código</strong>. Operações como raiz quadrada, seno e cosseno têm custo computacional alto — substituir por aproximações ou evitar cálculos desnecessários dentro do loop principal reduz o tempo de execução por frame.</p>
-</section>
-
-<!-- ─────────────────────────── COLABORATIVO ─────────────────────────── -->
-<section id="colaborativo">
-  <div class="section-label">Gestão de Equipes · 06</div>
-  <h2><span class="icon">🤝</span> Trabalho Colaborativo em Game Dev</h2>
-
-  <p>O desenvolvimento de um jogo raramente é uma atividade individual. Um título comercial envolve <strong>artistas, programadores, game designers, sound designers, produtores e testadores</strong> trabalhando em conjunto. O trabalho colaborativo, quando bem estruturado, <strong>aumenta a qualidade, reduz custos e eleva a produtividade</strong>.</p>
-
-  <h3>Definição de Trabalho Colaborativo</h3>
-  <p>Trabalho colaborativo é o processo pelo qual membros de um grupo <strong>compartilham decisões e responsabilidades</strong> sobre o que é produzido em conjunto, cada um contribuindo conforme suas capacidades e expertise. Não é simplesmente dividir tarefas — é <strong>co-criar e co-responsabilizar</strong>.</p>
-
-  <h3>Programação em Pares (Pair Programming)</h3>
-  <p>Uma prática vinda do Extreme Programming (XP): <strong>dois programadores trabalham juntos em uma mesma estação</strong>. Um escreve o código (driver) enquanto o outro observa, revisa e pensa estrategicamente (navigator). Os papéis são trocados periodicamente.</p>
-
-  <div class="callout">
-    <div class="callout-title">✦ Benefícios do Pair Programming</div>
-    Redução de bugs em tempo real, transferência de conhecimento entre programadores (especialmente entre sênior e júnior), código mais bem projetado e maior engajamento.
-  </div>
-
-  <h3>Diversidade de Especialistas</h3>
-  <p>Times com <strong>diferentes especialidades</strong> têm capacidade colaborativa ampliada: quando um programador trava em um problema de física, um matemático ou outro programador com experiência diferente pode oferecer uma perspectiva nova. A interdisciplinaridade é uma das maiores forças do game dev.</p>
-
-  <div class="callout warn">
-    <div class="callout-title">⚠ Equívoco Comum</div>
-    Trabalho colaborativo <strong>não reduz a responsabilidade individual</strong> — ao contrário, cada membro é <strong>responsável pela qualidade do que é produzido em conjunto</strong>. A tarefa pode ser debatida em grupo, mas a responsabilidade pela entrega é compartilhada e séria.
-  </div>
-
-  <h3>Ferramentas que Suportam o Trabalho Colaborativo</h3>
-  <p>
-    <span class="badge badge-blue">Controle de versão</span> Git / GitHub / GitLab — histórico de mudanças, branches por feature.<br>
-    <span class="badge badge-blue">Comunicação</span> Discord, Slack — alinhamento contínuo da equipe.<br>
-    <span class="badge badge-blue">Gestão</span> Trello, Jira, Notion — visibilidade de tarefas e progresso.<br>
-    <span class="badge badge-blue">Revisão de código</span> Pull Requests — revisão estruturada antes de integrar código.
-  </p>
-</section>
-
-<!-- ─────────────────────────── MOTIVACAO ─────────────────────────── -->
-<section id="motivacao">
-  <div class="section-label">Psicologia dos Jogos · 07</div>
-  <h2><span class="icon">🧠</span> Motivação dos Jogadores — Modelo de Nick Yee</h2>
-
-  <p>O pesquisador <strong>Nick Yee</strong> estudou a motivação de jogadores de MMOs (como World of Warcraft) desde 1999, coletando dados de mais de 35.000 jogadores através do <em>Projeto Daedalus</em>. Seu trabalho revelou três grandes categorias de motivação, que se subdividem em componentes específicos.</p>
-
-  <div class="pillar-row">
-    <div class="pillar">
-      <div class="pillar-num" style="color:var(--accent);">01</div>
-      <h4>Conquista</h4>
-      <p>Desejo de progredir, entender regras e sistemas, e competir com outros jogadores.</p>
-    </div>
-    <div class="pillar">
-      <div class="pillar-num" style="color:var(--accent3);">02</div>
-      <h4>Social</h4>
-      <p>Desejo de se conectar, conversar, ajudar outros jogadores e pertencer a um grupo.</p>
-    </div>
-    <div class="pillar">
-      <div class="pillar-num" style="color:var(--accent4);">03</div>
-      <h4>Imersão</h4>
-      <p>Criação de personagem, vivência em um mundo alternativo e fuga da realidade.</p>
-    </div>
-  </div>
-
-  <h3>Detalhamento das Categorias</h3>
-
-  <div class="table-wrap">
-    <table>
-      <tr><th>Categoria</th><th>Subcomponentes</th><th>Exemplo em jogo</th></tr>
-      <tr>
-        <td><strong>Conquista</strong></td>
-        <td>Avanço (progressão de nível/gear), Mecânica (entender sistemas e regras), Competição (PvP, rankings)</td>
-        <td>Buscar o item mais raro do jogo; dominar builds meta; escalar o ranking.</td>
-      </tr>
-      <tr>
-        <td><strong>Social</strong></td>
-        <td>Socialização (conversar e construir relações), Relacionamento (ajudar outros), Trabalho em equipe (guilds, clãs)</td>
-        <td>Entrar em uma guild; ajudar jogadores iniciantes; participar de raids em grupo.</td>
-      </tr>
-      <tr>
-        <td><strong>Imersão</strong></td>
-        <td>Descoberta (explorar o mundo), Roleplay (criar e viver um personagem), Customização (personalizar aparência), Escapismo (fuga da realidade)</td>
-        <td>Criar um personagem com história detalhada; explorar cada canto do mapa; personalizar casa no The Sims.</td>
-      </tr>
-    </table>
-  </div>
-
-  <h3>Aplicação no Design de Jogos</h3>
-  <p>Entender as motivações dos jogadores permite ao game designer criar sistemas que atendam a perfis diferentes. Um RPG pode satisfazer o jogador de conquista com progressão clara, o jogador social com guilds e chat, e o jogador imersivo com lore profundo e customização de personagem.</p>
-
-  <div class="callout gold">
-    <div class="callout-title">★ The Sims e o Elemento Imersão</div>
-    O The Sims é um caso claro de jogo orientado à imersão: o jogador cria e personaliza um alter ego (customização), vive em um mundo alternativo plausível (roleplay) e pode escapar da rotina controlando uma vida virtual completa (escapismo).
-  </div>
-</section>
-
-<!-- ─────────────────────────── VIOLENCIA ─────────────────────────── -->
-<section id="violencia">
-  <div class="section-label">Contexto Social e Legal · 08</div>
-  <h2><span class="icon">🔞</span> Jogos, Violência e Classificação Indicativa</h2>
-
-  <p>A discussão sobre violência em jogos envolve aspectos legais, psicológicos e culturais. No Brasil, a principal ferramenta regulatória é a <strong>Classificação Indicativa</strong>, que orienta — mas não proíbe — o consumo de conteúdo por faixa etária.</p>
-
-  <h3>Classificação Indicativa no Brasil</h3>
-  <p>A classificação é feita pelo Ministério da Justiça e avalia critérios como violência, conteúdo sexual, uso de drogas e linguagem imprópria. Ela tem caráter <strong>orientativo para o público infantil</strong> — o conteúdo permanece disponível para adultos.</p>
-
-  <p>
-    <span class="badge badge-green">Livre</span>
-    <span class="badge badge-gold">10+</span>
-    <span class="badge badge-gold">12+</span>
-    <span class="badge badge-gold">14+</span>
-    <span class="badge badge-red">16+</span>
-    <span class="badge badge-red">18+</span>
-  </p>
-
-  <h3>Fatores de Avaliação da Violência</h3>
-  <p>Ao classificar um jogo com traços de violência, os avaliadores consideram:</p>
-
-  <div class="card-grid">
-    <div class="card">
-      <span class="card-icon">😂</span>
-      <h4>Contexto da Violência</h4>
-      <p>Violência retratada como <strong>humor ou entretenimento divertido</strong> tende a ser percebida como <strong>menos nociva</strong>, pois rompe com a seriedade do ato — o oposto de naturalizá-la como grave.</p>
-    </div>
-    <div class="card">
-      <span class="card-icon">👶</span>
-      <h4>Violência Envolvendo Crianças</h4>
-      <p>Em jogos infantis, avalia-se a violência cometida <strong>por crianças ou contra crianças</strong>, pois aumenta a identificação com o agressor ou vítima e pode ter maior impacto psicológico.</p>
-    </div>
-    <div class="card">
-      <span class="card-icon">🩸</span>
-      <h4>Intensidade e Realismo</h4>
-      <p>Violência gráfica, realista ou detalhada aumenta a classificação etária. Violência abstrata ou cartunizada pesa menos na avaliação.</p>
-    </div>
-    <div class="card">
-      <span class="card-icon">⚖️</span>
-      <h4>Liberdade de Expressão</h4>
-      <p>A classificação busca equilibrar a proteção do público vulnerável com o direito à liberdade de expressão dos criadores — daí o caráter orientativo, não proibitivo.</p>
-    </div>
-  </div>
-
-  <div class="callout warn">
-    <div class="callout-title">⚠ Atenção — Nuance Importante</div>
-    Violência retratada como humor NÃO é mais nociva — é <em>menos</em> nociva, pois não naturaliza o ato como sério. A violência realista e séria, sem consequências, tende a ser mais preocupante do ponto de vista da classificação.
-  </div>
-</section>
-
-<!-- ─────────────────────────── INDIE ─────────────────────────── -->
-<section id="indie">
-  <div class="section-label">Mercado de Jogos · 09</div>
-  <h2><span class="icon">🎮</span> Jogos Independentes (Indie)</h2>
-
-  <p>Um jogo é considerado <strong>independente (indie)</strong> quando <strong>não depende financeiramente de uma organização externa</strong> — seja para financiamento, seja para tomada de decisões criativas. A própria equipe (ou empresa pequena) financia e controla o projeto.</p>
-
-  <h3>Os Três Tipos de Independência</h3>
-
-  <div class="table-wrap">
-    <table>
-      <tr><th>Tipo</th><th>Definição</th><th>Implicação</th></tr>
-      <tr>
-        <td><strong>Independência Financeira</strong></td>
-        <td>O jogo é financiado pela própria equipe ou por mecanismos que não geram dependência (ex.: crowdfunding).</td>
-        <td>Se uma publisher financia e retém a maior parte dos lucros, o jogo <strong>perde</strong> a independência financeira.</td>
-      </tr>
-      <tr>
-        <td><strong>Independência Criativa</strong></td>
-        <td>As decisões de design, narrativa e gameplay são tomadas exclusivamente pela equipe de desenvolvimento.</td>
-        <td>Sem interferência de investidores ou publishers sobre o conteúdo do jogo.</td>
-      </tr>
-      <tr>
-        <td><strong>Independência de Publicação</strong></td>
-        <td>A equipe distribui e divulga o jogo por conta própria (ex.: via Steam, itch.io).</td>
-        <td>Se uma publisher assume a distribuição, o jogo perde essa forma de independência.</td>
-      </tr>
-    </table>
-  </div>
-
-  <h3>Ecossistema Favorável ao Indie</h3>
-  <p>Nos últimos anos, vários fatores criaram um ambiente propício para o desenvolvimento independente:</p>
-
-  <div class="card-grid">
-    <div class="card">
-      <span class="card-icon">🛒</span>
-      <h4>Distribuição Digital</h4>
-      <p>Plataformas como <strong>Steam, itch.io, Epic Games Store</strong> permitem publicar jogos sem venda física, com custo de entrada acessível e alcance global.</p>
-    </div>
-    <div class="card">
-      <span class="card-icon">💰</span>
-      <h4>Financiamento Coletivo</h4>
-      <p>Sites como <strong>Kickstarter e Indiegogo</strong> permitem que jogadores pré-financiem projetos que gostariam de ver publicados, validando a demanda antes do desenvolvimento.</p>
-    </div>
-    <div class="card">
-      <span class="card-icon">📱</span>
-      <h4>Smartphones</h4>
-      <p>A evolução dos smartphones criou uma plataforma de jogos com <strong>distribuição direta</strong> (App Store, Google Play) que não exige hardware dedicado e tolera tecnologias mais modestas.</p>
-    </div>
-    <div class="card">
-      <span class="card-icon">🛠️</span>
-      <h4>Engines Acessíveis</h4>
-      <p>Unity, Godot e GameMaker democratizaram o desenvolvimento: ferramentas profissionais disponíveis gratuitamente ou a baixo custo.</p>
-    </div>
-  </div>
-
-  <h3>Desafios do Indie</h3>
-  <p>A liberdade criativa vem com riscos reais: <strong>visibilidade limitada</strong> em lojas saturadas, <strong>orçamento restrito</strong> para marketing e suporte pós-lançamento, e a <strong>responsabilidade total</strong> sobre todas as áreas do projeto — desenvolvimento, arte, marketing, atendimento ao jogador.</p>
-</section>
-
-<!-- ─────────────────────────── GML ─────────────────────────── -->
-<section id="gml">
-  <div class="section-label">Linguagem de Programação · 10</div>
-  <h2><span class="icon">⌨️</span> GML — GameMaker Language</h2>
-
-  <p>A <strong>GML (GameMaker Language)</strong> é a linguagem de programação nativa do GameMaker. É uma linguagem de script interpretada, inspirada em C e JavaScript, projetada para ser acessível a iniciantes sem abrir mão de poder expressivo para projetos avançados.</p>
-
-  <h3>Expressões e Valores</h3>
-  <p>Uma <strong>expressão</strong> é qualquer frase matemática ou lógica que resulta em um valor. Podem conter:</p>
-  <p>
-    <span class="badge badge-blue">Números reais</span> <code>3.14</code> &nbsp;
-    <span class="badge badge-blue">Hexadecimais</span> <code>$FF00AA</code> &nbsp;
-    <span class="badge badge-blue">Strings</span> <code>"texto"</code> &nbsp;
-    <span class="badge badge-blue">Variáveis</span> <code>pontos</code> &nbsp;
-    <span class="badge badge-blue">Funções</span> <code>sqrt(x)</code>
-  </p>
-
-  <h3>Categorias de Operadores GML</h3>
-
-  <div class="table-wrap">
-    <table>
-      <tr><th>Categoria</th><th>Operadores</th><th>Descrição</th></tr>
-      <tr><td><strong>Assigning (Atribuição)</strong></td><td><code>=</code> &nbsp;<code>:=</code> &nbsp;<code>+=</code> &nbsp;<code>-=</code></td><td>Define o valor de uma variável. A variável fica à esquerda (<em>left-hand-side</em>).</td></tr>
-      <tr><td><strong>Combining (Combinação)</strong></td><td><code>&amp;&amp;</code> &nbsp;<code>||</code> &nbsp;<code>^^</code></td><td>Combinam valores booleanos. <code>&amp;&amp;</code> = AND, <code>||</code> = OR, <code>^^</code> = XOR.</td></tr>
-      <tr><td><strong>Comparing (Comparação)</strong></td><td><code>==</code> &nbsp;<code>!=</code> &nbsp;<code>&lt;</code> &nbsp;<code>&gt;</code> &nbsp;<code>&lt;=</code> &nbsp;<code>&gt;=</code></td><td>Comparam valores e retornam true/false.</td></tr>
-      <tr><td><strong>Bitwise</strong></td><td><code>&amp;</code> &nbsp;<code>|</code> &nbsp;<code>^</code> &nbsp;<code>&lt;&lt;</code> &nbsp;<code>&gt;&gt;</code></td><td>Operam diretamente sobre os bits do número.</td></tr>
-      <tr><td><strong>Arithmetical (Aritmética)</strong></td><td><code>+</code> &nbsp;<code>-</code> &nbsp;<code>*</code> &nbsp;<code>/</code></td><td>Operações matemáticas básicas.</td></tr>
-      <tr><td><strong>Increment / Decrement</strong></td><td><code>++</code> &nbsp;<code>--</code></td><td>Incrementa ou decrementa em 1.</td></tr>
-      <tr><td><strong>Division and Modulo</strong></td><td><code>div</code> &nbsp;<code>mod</code> &nbsp;<code>%</code></td><td>Divisão inteira e resto da divisão.</td></tr>
-      <tr><td><strong>Unary</strong></td><td><code>-</code> &nbsp;<code>!</code> &nbsp;<code>~</code></td><td>Negação numérica, lógica e bitwise.</td></tr>
-    </table>
-  </div>
-
-  <h3>Operadores de Combining em Detalhe</h3>
-  <p>Os operadores de combinação trabalham com valores booleanos (<code>true</code> / <code>false</code>) e são usados para compor condições lógicas complexas:</p>
-
-  <pre><code><span class="cm">// AND: true APENAS se ambas as condições forem verdadeiras</span>
-<span class="kw">if</span> (vida > <span class="num">0</span> && munição > <span class="num">0</span>) {
-    <span class="fn">atirar</span>();
-}
-
-<span class="cm">// OR: true se PELO MENOS UMA condição for verdadeira</span>
-<span class="kw">if</span> (no_chão || colidiu_parede) {
-    pode_pular = <span class="kw">true</span>;
-}
-
-<span class="cm">// XOR: true se as condições forem DIFERENTES entre si</span>
-<span class="kw">var</span> especial = (poder_a ^^ poder_b); <span class="cm">// apenas um ativo</span></code></pre>
-
-  <div class="callout">
-    <div class="callout-title">✦ AND — Tabela Verdade</div>
-    <code>true  && true  → true</code><br>
-    <code>true  && false → false</code><br>
-    <code>false && true  → false</code><br>
-    <code>false && false → false</code><br>
-    <br>O resultado só é <strong>true</strong> quando <strong>ambas</strong> as entradas são verdadeiras.
-  </div>
-
-  <h3>Atribuição em GML</h3>
-
-  <pre><code><span class="cm">// Formas equivalentes de atribuição</span>
-pontos = <span class="num">100</span>;       <span class="cm">// forma mais comum</span>
-pontos := <span class="num">100</span>;      <span class="cm">// também válido</span>
-
-<span class="cm">// Atribuição combinada</span>
-pontos += <span class="num">50</span>;      <span class="cm">// pontos = pontos + 50</span>
-vida   -= <span class="num">10</span>;      <span class="cm">// vida   = vida - 10</span>
-
-<span class="cm">// A variável SEMPRE fica à esquerda do operador</span>
-<span class="num">100</span> = pontos;      <span class="cm">// ERRO — valor não pode ficar à esquerda</span></code></pre>
-</section>
-
-<!-- ─────────────────────────── CRIATIVIDADE ─────────────────────────── -->
-<section id="criatividade">
-  <div class="section-label">Design de Jogos · 11</div>
-  <h2><span class="icon">💡</span> Técnicas de Criatividade no Game Design</h2>
-
-  <p>O processo criativo de um jogo começa antes de qualquer linha de código. Técnicas estruturadas de criatividade ajudam equipes a superar bloqueios, gerar alternativas e encontrar soluções inovadoras. A chave é <strong>separar a fase de geração da fase de avaliação</strong> — julgamentos prematuros matam ideias antes que possam amadurecer.</p>
-
-  <h3>Brainstorming</h3>
-  <p>A técnica mais conhecida: um grupo gera ideias livremente, sem julgamentos. As regras fundamentais são <strong>quantidade antes de qualidade</strong>, proibição de críticas durante a geração e abertura para ideias absurdas (que frequentemente levam às melhores ideias por associação).</p>
-
-  <div class="callout info">
-    <div class="callout-title">💡 Atenção</div>
-    Brainstorming convencional é uma <strong>técnica de grupo verbal</strong>. Não confundir com Mapa Mental, que é uma ferramenta visual individual. No brainstorming, as ideias são faladas e registradas coletivamente.
-  </div>
-
-  <h3>Mapa Mental (Mind Map)</h3>
-  <p>Técnica visual em que o <strong>problema ou tema central é escrito no meio de uma folha</strong> e linhas são traçadas para palavras-chave relacionadas, que por sua vez ramificam em novos conceitos. É ideal para estruturar o pensamento individual e visualizar conexões entre ideias.</p>
-
-  <pre><code>              [MECÂNICA DE PULO]
-                      |
-        ┌─────────────┼─────────────┐
-        |             |             |
-    [altura]     [duplo pulo]   [wall jump]
-        |             |             |
-   [variável]    [cooldown]    [partícula]</code></pre>
-
-  <h3>Associação Forçada</h3>
-  <p>Uma variação do brainstorm em que os participantes <strong>combinam categorias sorteadas aleatoriamente</strong> para gerar ideias. Por exemplo: sorteou-se "piratas" + "culinária" + "roguelike" → surge a ideia de um jogo onde o jogador é um cozinheiro pirata cuja nave é o restaurante.</p>
-
-  <p>A força desta técnica está em <strong>forçar conexões improváveis</strong> — o cérebro humano é bom em encontrar padrões mesmo onde aparentemente não há, gerando conceitos originais.</p>
-
-  <h3>Provocative Operation (PO)</h3>
-  <p>Técnica desenvolvida por Edward de Bono como parte do <em>pensamento lateral</em>. Consiste em <strong>propor uma solução intencionalmente absurda ou inviável</strong> para um problema, e então trabalhar de volta a partir dela para encontrar soluções práticas e inovadoras.</p>
-
-  <div class="callout gold">
-    <div class="callout-title">★ Exemplo de PO em Game Design</div>
-    Problema: "como tornar nosso jogo de plataforma mais único?"<br>
-    PO: "PO — o personagem pode controlar o tempo"<br>
-    → Ainda absurdo, mas levou ao conceito de mecânicas de rewind ou slow-motion (como em Braid ou Prince of Persia).
-  </div>
-
-  <h3>Geração Individual vs. em Grupo</h3>
-
-  <div class="table-wrap">
-    <table>
-      <tr><th>Modalidade</th><th>Método</th><th>Vantagens</th></tr>
-      <tr>
-        <td><strong>Individual</strong></td>
-        <td>Profissional fala suas ideias em voz alta, sozinho, em um espaço reservado — como se estivesse em grupo.</td>
-        <td>Escuta as próprias ideias sem influência externa; cria energia e dinâmica interna; simula o que aconteceria em grupo.</td>
-      </tr>
-      <tr>
-        <td><strong>Em Grupo</strong></td>
-        <td>Time reunido, sessão estruturada com facilitador e tempo definido.</td>
-        <td>Ideias se multiplicam por associação; diversidade de perspectivas; maior energia coletiva.</td>
-      </tr>
-    </table>
-  </div>
-
-  <h3>Bloqueios Criativos</h3>
-  <p>Os maiores inimigos da criatividade são os <strong>julgamentos prematuros</strong>: o medo de parecer ridículo, o apego à primeira ideia (que geralmente é a mais óbvia e já foi usada antes) e a busca por resultados de alta qualidade <em>durante</em> a fase de geração. Boas técnicas de criatividade criam um ambiente seguro para ideias "ruins" — porque uma ideia ruim pode ser o trampolim para uma ideia genial.</p>
-
-  <div class="divider"></div>
-
-  <div class="callout">
-    <div class="callout-title">✦ Resumo Rápido das Técnicas</div>
-    <strong>Brainstorming:</strong> ideias em grupo, sem julgamento, quantidade antes de qualidade.<br>
-    <strong>Mapa Mental:</strong> tema central + ramificações de palavras-chave em papel.<br>
-    <strong>Associação Forçada:</strong> combinar categorias aleatórias para gerar conceitos inesperados.<br>
-    <strong>PO (Provocative Operation):</strong> propor solução absurda/inviável como ponto de partida criativo.
-  </div>
-</section>
-
-<a href="#" class="back-top">↑ voltar ao topo</a>
-
-</main>
 </body>
 </html>
